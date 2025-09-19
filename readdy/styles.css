@@ -1,0 +1,88 @@
+:root {
+    --color-primario: #3366cc;
+    --color-secundario: #10b981;
+    --color-fondo: #f9f9f9;
+    --color-texto: #333;
+  }
+  
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+  }
+  
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 10;
+  }
+  .header .logo {
+    font-weight: bold;
+    font-size: 20px;
+    color: var(--color-primario);
+  }
+  .menu a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: var(--color-texto);
+  }
+  .menu a:hover { color: var(--color-primario); }
+  
+  /* Hero */
+  .hero {
+    background: url('https://picsum.photos/1920/1080') center/cover no-repeat;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+  }
+  .hero-text { background: rgba(0,0,0,0.5); padding: 30px; border-radius: 10px; }
+  .hero .resaltado { color: var(--color-secundario); }
+  
+  /* Botones */
+  .btn-primario, .btn-secundario {
+    padding: 12px 20px;
+    border: none; border-radius: 6px;
+    cursor: pointer;
+    margin: 5px;
+    transition: transform 0.2s;
+  }
+  .btn-primario { background: var(--color-primario); color: white; }
+  .btn-primario:hover { background: #254a99; transform: scale(1.05); }
+  .btn-secundario { background: white; color: var(--color-primario); border: 2px solid var(--color-primario); }
+  .btn-secundario:hover { background: var(--color-primario); color: white; }
+  
+  /* Buscar */
+  .buscar { padding: 50px; text-align: center; }
+  .buscar .filtros { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+  .buscar input, .buscar select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+  
+  /* Mapa */
+  .mapa { padding: 40px; text-align: center; }
+  #map { width: 100%; height: 500px; border-radius: 10px; }
+  .info-panel { background: white; padding: 15px; margin-top: 10px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+  
+  /* Destacadas */
+  .destacadas { padding: 50px; text-align: center; }
+  .cards { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
+  .card:hover { transform: scale(1.05); }
+  
+  /* FAQ */
+  .faq { padding: 50px; max-width: 700px; margin: auto; }
+  .faq-question { width: 100%; text-align: left; padding: 12px; border: none; background: var(--color-primario); color: white; border-radius: 5px; cursor: pointer; margin-bottom: 5px; }
+  .faq-answer { display: none; padding: 10px; background: white; border-radius: 5px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  .faq-question.active + .faq-answer { display: block; }
+  
+  /* Footer */
+  .footer { background: #222; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+  

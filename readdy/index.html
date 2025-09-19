@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>TecSpot - Donde lo técnico se elige bien</title>
+
+  <!-- Tailwind + Remix Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet"/>
+
+  <!-- Fuente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    .font-pacifico { font-family: "Pacifico", cursive; }
+    /* Drawer admin simple */
+    #adminPanel { transition: transform .25s ease; transform: translateX(-110%); }
+    #adminPanel.open { transform: translateX(0); }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+            <span class="text-white font-bold text-lg">T</span>
+          </div>
+          <div>
+            <h1 class="font-pacifico text-2xl text-blue-600">TecSpot</h1>
+            <p class="text-xs text-gray-600">Donde lo técnico se elige bien</p>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#inicio" class="text-gray-900 hover:text-blue-600 transition-colors">Inicio</a>
+          <a href="#buscar" class="text-gray-900 hover:text-blue-600 transition-colors">Buscar</a>
+          <a href="#mapa" class="text-gray-900 hover:text-blue-600 transition-colors">Mapa</a>
+          <a href="#faq" class="text-gray-900 hover:text-blue-600 transition-colors">FAQ</a>
+          <a href="#comentarios" class="text-gray-900 hover:text-blue-600 transition-colors">Comentarios</a>
+          <a href="#contacto" class="text-gray-900 hover:text-blue-600 transition-colors">Contacto</a>
+        </nav>
+
+        <div class="flex items-center space-x-2">
+          <!-- Botón menú admin (se muestra al loguear admin) -->
+          <button id="hamburger" class="hidden p-2 rounded-md hover:bg-gray-100" title="Panel administrador">
+            <i class="ri-menu-3-line text-xl"></i>
+          </button>
+
+          <!-- Icono usuario + popup login -->
+          <div class="relative">
+            <button id="userIcon" class="p-2 rounded-md hover:bg-gray-100" title="Iniciar sesión">
+              <i class="ri-user-3-line text-xl"></i>
+            </button>
+            <div id="loginPopup" style="display:none;"
+                class="absolute right-0 mt-2 w-64 bg-white border border-gray-200 rounded-xl shadow-lg p-4 z-50">
+              <h3 class="font-semibold mb-2">Iniciar sesión</h3>
+              <label class="text-sm text-gray-600">Usuario</label>
+              <input id="username" class="w-full mt-1 mb-2 px-3 py-2 border rounded-lg text-sm" placeholder="admin"/>
+              <label class="text-sm text-gray-600">Contraseña</label>
+              <input id="password" type="password" class="w-full mt-1 mb-3 px-3 py-2 border rounded-lg text-sm" placeholder="1234"/>
+              <button id="loginBtn" class="w-full py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Entrar</button>
+              <p class="text-xs text-gray-500 mt-2">Demo: admin / 1234</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="inicio" class="pt-16 min-h-screen flex items-center relative overflow-hidden"
+          style="background-image: url('https://readdy.ai/api/search-image?query=Diverse%20group%20of%20high%20school%20students%20in%20a%20modern%20technical%20laboratory%2C%20female%20students%20working%20with%20electronic%20equipment%20and%20robotics%2C%20bright%20and%20inspiring%20educational%20environment%2C%20professional%20lighting%2C%20clean%20workspace%20with%20advanced%20technology%2C%20STEM%20education%20setting%2C%20left%20side%20has%20clean%20space%20for%20text%20overlay%2C%20contemporary%20architectural%20design&width=1920&height=1080&seq=hero-tecspot-students&orientation=landscape'); background-size:cover; background-position:center;">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-2xl bg-white/90 backdrop-blur-sm p-8 rounded-2xl shadow-lg">
+        <h2 class="text-5xl font-bold text-gray-900 mb-6 drop-shadow-sm">
+          Encontrá tu <span class="text-blue-600">futuro técnico</span> en el oeste
+        </h2>
+        <p class="text-xl text-gray-800 mb-8 leading-relaxed">
+          Descubrí las mejores escuelas técnicas en Merlo, Morón e Ituzaingó. Elegí la especialidad y el instituto ideal.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#mapa" class="px-8 py-4 bg-blue-600 text-white rounded-xl text-lg font-semibold hover:bg-blue-700 transition-colors shadow-lg text-center">
+            Explorar Escuelas
+          </a>
+          <a href="#buscar" class="px-8 py-4 border-2 border-blue-600 text-blue-600 rounded-xl text-lg font-semibold hover:bg-blue-600 hover:text-white transition-colors shadow-lg text-center">
+            Ir al buscador
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Section (decorativa) -->
+  <section id="buscar" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h3 class="text-3xl font-bold text-gray-900 mb-4">Encontrá tu escuela ideal</h3>
+        <p class="text-lg text-gray-600">Filtrá por localidad, especialidad y turno</p>
+      </div>
+      <div class="bg-gray-50 rounded-2xl p-8 shadow-lg">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Localidad</label>
+            <select class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 pr-8">
+              <option>Todas las localidades</option>
+              <option>Merlo</option>
+              <option>Morón</option>
+              <option>Ituzaingó</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Especialidad</label>
+            <select class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 pr-8">
+              <option>Todas</option>
+              <option>Electrónica</option>
+              <option>Informática</option>
+              <option>Electromecánica</option>
+              <option>Construcciones</option>
+              <option>Química</option>
+              <option>Energías renovables</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Turno</label>
+            <select class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 pr-8">
+              <option>Todos</option>
+              <option>Mañana</option>
+              <option>Tarde</option>
+              <option>Noche</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <a href="#mapa" class="w-full px-6 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 text-center">
+              Buscar en el mapa
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section id="mapa" class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h3 class="text-3xl font-bold text-gray-900 text-center mb-12">Mapa de Escuelas Técnicas</h3>
+
+      <!-- Contenedor relativo para overlays -->
+      <div id="mapWrapper" class="relative bg-white rounded-2xl overflow-hidden shadow-lg">
+
+        <!-- Barra búsqueda + filtros (IDs que usa tu app.js) -->
+        <div class="absolute top-4 left-1/2 -translate-x-1/2 z-20 w-[min(880px,94vw)]">
+          <div class="bg-white/95 border border-gray-200 rounded-xl shadow p-2 flex flex-wrap gap-2">
+            <input id="buscador" class="flex-1 min-w-[200px] px-3 py-2 rounded-lg border border-gray-200 focus:outline-none text-sm"
+                  placeholder="Buscar escuelas por nombre…">
+            <select id="filtroModalidad" class="px-2 py-2 rounded-lg border border-gray-200 text-sm">
+              <option value="">Modalidad (todas)</option>
+              <option value="informatica">Informática</option>
+              <option value="electrónica">Electrónica</option>
+              <option value="electromecanica">Electromecánica</option>
+              <option value="química">Química</option>
+              <option value="maestro mayor de obras">Maestro Mayor de Obras</option>
+              <option value="energías renovables">Energías Renovables</option>
+              <option value="turismo">Turismo</option>
+              <option value="alimentos">Alimentos</option>
+            </select>
+            <select id="filtroTurno" class="px-2 py-2 rounded-lg border border-gray-200 text-sm">
+              <option value="">Turno (todos)</option>
+              <option value="mañana">Mañana</option>
+              <option value="tarde">Tarde</option>
+              <option value="noche">Noche</option>
+            </select>
+            <button id="btnBuscar" class="px-3 py-2 bg-gray-100 rounded-lg hover:bg-gray-200 text-sm">Buscar</button>
+            <button id="aplicarFiltros" class="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm">Aplicar</button>
+          </div>
+        </div>
+
+        <!-- Mapa -->
+        <div id="map" class="h-[650px] w-full"></div>
+
+        <!-- Panel de info DENTRO del mapa (usa display para tu app.js) -->
+        <div id="infoPanel" style="display:none;"
+            class="absolute top-4 right-4 w-80 bg-white rounded-2xl shadow-xl border border-gray-200 z-20">
+          <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200">
+            <h4 id="nombreEscuela" class="text-lg font-bold text-gray-900">Escuela</h4>
+            <button class="close-btn text-gray-500 hover:text-red-500 transition-colors" title="Cerrar">
+              <i class="ri-close-line text-xl"></i>
+            </button>
+          </div>
+          <div id="contenidoInfo" class="p-4 space-y-2 text-sm text-gray-700 max-h-[460px] overflow-y-auto">
+            <!-- Se rellena desde app.js -->
+          </div>
+          <!-- Dentro de tu infoPanel -->
+<div id="rutaPanel" style="margin-top: 15px; border-top: 1px solid #ddd; padding-top: 10px;">
+  <h4 style="margin-bottom: 8px; font-size: 16px; color: #333;">Cómo llegar</h4>
+
+  <label for="modoViaje" style="font-size: 14px; color: #555;">Selecciona el medio:</label>
+  <select id="modoViaje" style="margin: 5px 0; padding: 6px; border: 1px solid #ccc; border-radius: 6px; width: 100%;">
+    <option value="DRIVING">🚗 Auto</option>
+    <option value="WALKING">🚶 Caminando</option>
+    <option value="BICYCLING">🚴 Bicicleta</option>
+    <option value="TRANSIT">🚌 Transporte Público</option>
+  </select>
+
+  <button id="btnRuta" style="width: 100%; margin-top: 8px; padding: 8px; background: #3B82F6; color: #fff; border: none; border-radius: 6px; cursor: pointer;">
+    ➡️ Mostrar Ruta
+  </button>
+</div>
+
+        </div>
+
+        <!-- Botones flotantes -->
+        <button id="btnUbicacion"
+                class="absolute bottom-4 left-4 z-20 px-4 py-2 bg-blue-600 text-white rounded-full shadow hover:bg-blue-700">
+          📍 Mi ubicación
+        </button>
+        <button id="btnModo"
+                class="absolute bottom-4 right-4 z-20 px-4 py-2 bg-gray-900 text-white rounded-full shadow hover:bg-black">
+          🌓 Modo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Schools -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h3 class="text-3xl font-bold text-gray-900 mb-4">Escuelas Destacadas</h3>
+        <p class="text-lg text-gray-600">Las instituciones más reconocidas de la zona oeste</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow overflow-hidden border border-gray-100">
+          <div class="h-48 bg-cover bg-center"
+              style="background-image:url('https://readdy.ai/api/search-image?query=Modern%20technical%20school%20building%20exterior%20with%20students%20entering%2C%20contemporary%20architecture&width=400&height=300&seq=school1&orientation=landscape');"></div>
+          <div class="p-6">
+            <h4 class="text-xl font-semibold text-gray-900 mb-2">EEST N° 1 Merlo</h4>
+            <p class="text-gray-600 mb-3"><i class="ri-map-pin-line mr-1"></i> Av. San Martín 1234, Merlo</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-blue-50 text-blue-600 text-sm rounded-full">Informática</span>
+              <span class="px-3 py-1 bg-emerald-50 text-emerald-600 text-sm rounded-full">Electrónica</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="text-sm text-gray-600"><i class="ri-time-line mr-1"></i> Mañana y Tarde</div>
+              <a href="#mapa" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm hover:bg-blue-700">Ver Mapa</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow overflow-hidden border border-gray-100">
+          <div class="h-48 bg-cover bg-center"
+               style="background-image:url('https://readdy.ai/api/search-image?query=Technical%20school%20workshop%20interior%20with%20machinery&width=400&height=300&seq=school2&orientation=landscape');"></div>
+          <div class="p-6">
+            <h4 class="text-xl font-semibold text-gray-900 mb-2">EEST N° 3 Morón</h4>
+            <p class="text-gray-600 mb-3"><i class="ri-map-pin-line mr-1"></i> Belgrano 567, Morón</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-orange-100 text-orange-600 text-sm rounded-full">Mecánica</span>
+              <span class="px-3 py-1 bg-purple-100 text-purple-600 text-sm rounded-full">Construcciones</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="text-sm text-gray-600"><i class="ri-time-line mr-1"></i> Mañana y Noche</div>
+              <a href="#mapa" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm hover:bg-blue-700">Ver Mapa</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow overflow-hidden border border-gray-100">
+          <div class="h-48 bg-cover bg-center"
+               style="background-image:url('https://readdy.ai/api/search-image?query=Chemistry%20laboratory%20in%20technical%20school&width=400&height=300&seq=school3&orientation=landscape');"></div>
+          <div class="p-6">
+            <h4 class="text-xl font-semibold text-gray-900 mb-2">EEST N° 2 Ituzaingó</h4>
+            <p class="text-gray-600 mb-3"><i class="ri-map-pin-line mr-1"></i> Rivadavia 890, Ituzaingó</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-green-100 text-green-600 text-sm rounded-full">Química</span>
+              <span class="px-3 py-1 bg-blue-50 text-blue-600 text-sm rounded-full">Informática</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="text-sm text-gray-600"><i class="ri-time-line mr-1"></i> Tarde y Noche</div>
+              <a href="#mapa" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm hover:bg-blue-700">Ver Mapa</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Modalidades Técnicas -->
+<section id="modalidades" class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h3 class="text-3xl font-bold text-gray-900 mb-4">Especialidades Técnicas</h3>
+      <p class="text-lg text-gray-600">Descubrí de qué trata cada modalidad y hacia dónde te puede llevar</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Tarjeta Informática -->
+      <a href="modalidad-informatica.html" class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow overflow-hidden border border-gray-100 block">
+        <div class="h-48 bg-cover bg-center" style="background-image: url('https://cdn-icons-png.flaticon.com/512/2721/2721260.png');"></div>
+        <div class="p-6">
+          <h4 class="text-xl font-semibold text-gray-900 mb-2">Informática</h4>
+          <p class="text-gray-600">Programación, redes, bases de datos y mucho más.</p>
+        </div>
+      </a>
+
+      <!-- Tarjeta Electrónica -->
+      <a href="modalidad-electronica.html" class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow overflow-hidden border border-gray-100 block">
+        <div class="h-48 bg-cover bg-center" style="background-image: url('https://cdn-icons-png.flaticon.com/512/1048/1048945.png');"></div>
+        <div class="p-6">
+          <h4 class="text-xl font-semibold text-gray-900 mb-2">Electrónica</h4>
+          <p class="text-gray-600">Circuitos, microcontroladores y sistemas de control.</p>
+        </div>
+      </a>
+
+      <!-- Tarjeta Mecánica -->
+      <a href="modalidad-electro_mecanica.html" class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow overflow-hidden border border-gray-100 block">
+        <div class="h-48 bg-cover bg-center" style="background-image: url('https://cdn-icons-png.flaticon.com/512/3132/3132096.png');"></div>
+        <div class="p-6">
+          <h4 class="text-xl font-semibold text-gray-900 mb-2">Mecánica</h4>
+          <p class="text-gray-600">Motores, máquinas y tecnología industrial.</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- Testimonials -->
+  <section id="comentarios" class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h3 class="text-3xl font-bold text-gray-900 mb-4">Lo que dicen nuestros estudiantes</h3>
+        <p class="text-lg text-gray-600">Experiencias reales de quienes ya eligieron</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-semibold">MR</div>
+            <div class="ml-4">
+              <h4 class="font-semibold text-gray-900">María Rodríguez</h4>
+              <p class="text-sm text-gray-600">EEST N° 1 Merlo - Informática</p>
+            </div>
+          </div>
+          <p class="text-gray-700 mb-4">"TecSpot me ayudó a encontrar la escuela perfecta. Ahora estoy en Informática y me encanta."</p>
+          <div class="flex text-yellow-400"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center text-white font-semibold">CL</div>
+            <div class="ml-4">
+              <h4 class="font-semibold text-gray-900">Carlos López</h4>
+              <p class="text-sm text-gray-600">EEST N° 3 Morón - Mecánica</p>
+            </div>
+          </div>
+          <p class="text-gray-700 mb-4">"Comparé opciones y elegí Mecánica. Ya conseguí trabajo mientras estudio."</p>
+          <div class="flex text-yellow-400"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-semibold">AG</div>
+            <div class="ml-4">
+              <h4 class="font-semibold text-gray-900">Ana García</h4>
+              <p class="text-sm text-gray-600">EEST N° 2 Ituzaingó - Química</p>
+            </div>
+          </div>
+          <p class="text-gray-700 mb-4">"La info detallada de cada escuela me ayudó a decidir. Súper recomendado."</p>
+          <div class="flex text-yellow-400"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h3 class="text-3xl font-bold text-gray-900 mb-4">Preguntas Frecuentes</h3>
+        <p class="text-lg text-gray-600">Resolvemos tus dudas sobre educación técnica</p>
+      </div>
+      <div class="space-y-4">
+        <div class="faq-item bg-gray-50 rounded-lg">
+          <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-100 transition-colors">
+            <span class="font-semibold text-gray-900">¿Qué requisitos necesito para ingresar?</span>
+            <i class="ri-add-line faq-icon"></i>
+          </button>
+          <div class="faq-answer hidden px-6 pb-4">
+            <p class="text-gray-700">Necesitás primaria completa. Algunas instituciones pueden pedir examen o entrevista.</p>
+          </div>
+        </div>
+        <div class="faq-item bg-gray-50 rounded-lg">
+          <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-100 transition-colors">
+            <span class="font-semibold text-gray-900">¿Cuánto dura la carrera técnica?</span>
+            <i class="ri-add-line faq-icon"></i>
+          </button>
+          <div class="faq-answer hidden px-6 pb-4">
+            <p class="text-gray-700">Dura 6 años. Obtenés título de Bachiller Técnico en la especialidad elegida.</p>
+          </div>
+        </div>
+        <div class="faq-item bg-gray-50 rounded-lg">
+          <button class="faq-question w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-100 transition-colors">
+            <span class="font-semibold text-gray-900">¿Puedo cambiar de especialidad?</span>
+            <i class="ri-add-line faq-icon"></i>
+          </button>
+          <div class="faq-answer hidden px-6 pb-4">
+            <p class="text-gray-700">Depende de la escuela y del año. Es más fácil en los primeros años.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accesibilidad -->
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-2xl p-8 shadow-lg">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Opciones de Accesibilidad</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="text-center">
+            <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <i class="ri-font-size-2 text-blue-600 text-xl"></i>
+            </div>
+            <h4 class="font-semibold text-gray-900 mb-2">Tamaño de Fuente</h4>
+            <div class="flex justify-center space-x-2">
+              <button id="decrease-font" class="px-3 py-2 bg-gray-100 rounded-xl text-sm hover:bg-gray-200">A-</button>
+              <button id="normal-font" class="px-3 py-2 bg-blue-600 text-white rounded-xl text-sm hover:bg-blue-700">A</button>
+              <button id="increase-font" class="px-3 py-2 bg-gray-100 rounded-xl text-sm hover:bg-gray-200">A+</button>
+            </div>
+          </div>
+          <div class="text-center">
+            <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <i class="ri-contrast-2-line text-blue-600 text-xl"></i>
+            </div>
+            <h4 class="font-semibold text-gray-900 mb-2">Alto Contraste</h4>
+            <button id="high-contrast" class="px-4 py-2 bg-gray-100 rounded-xl text-sm hover:bg-gray-200">Activar</button>
+          </div>
+          <div class="text-center">
+            <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mx-auto mb-4">
+              <i class="ri-keyboard-line text-blue-600 text-xl"></i>
+            </div>
+            <h4 class="font-semibold text-gray-900 mb-2">Navegación por Teclado</h4>
+            <p class="text-sm text-gray-600">Usá Tab para navegar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contacto" class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+              <span class="text-white font-bold text-lg">T</span>
+            </div>
+            <h4 class="font-pacifico text-2xl text-blue-500">TecSpot</h4>
+          </div>
+          <p class="text-gray-400 mb-4">Conectando estudiantes con su futuro técnico en el oeste del Gran Buenos Aires.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600"><i class="ri-facebook-fill"></i></a>
+            <a href="#" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600"><i class="ri-instagram-line"></i></a>
+            <a href="#" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600"><i class="ri-twitter-line"></i></a>
+          </div>
+        </div>
+        <div>
+          <h5 class="font-semibold text-lg mb-4">Equipo de Desarrollo</h5>
+          <ul class="space-y-2 text-gray-400">
+            <li>Martín Fernández - Full Stack</li>
+            <li>Lucía Morales - UX/UI Designer</li>
+            <li>Diego Ramírez - Backend</li>
+            <li>Sofía Herrera - Frontend</li>
+            <li>Alejandro Castro - Project Manager</li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-semibold text-lg mb-4">Enlaces Oficiales</h5>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-blue-500">Portal ABC</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-blue-500">Ministerio de Educación</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-blue-500">DGCyE Buenos Aires</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-blue-500">INET</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-semibold text-lg mb-4">Contacto</h5>
+          <div class="space-y-3 text-gray-400">
+            <div class="flex items-center"><i class="ri-mail-line mr-3"></i> info@tecspot.com.ar</div>
+            <div class="flex items-center"><i class="ri-phone-line mr-3"></i> +54 11 1234-5678</div>
+            <div class="flex items-start"><i class="ri-map-pin-line mr-3 mt-1"></i> Zona Oeste, Gran Buenos Aires</div>
+          </div>
+          <div class="mt-6">
+            <h6 class="font-medium mb-2">Newsletter</h6>
+            <div class="flex">
+              <input type="email" placeholder="Tu email" class="flex-1 px-3 py-2 bg-gray-800 border border-gray-700 rounded-l-lg text-white text-sm focus:outline-none focus:border-blue-500">
+              <button class="px-4 py-2 bg-blue-600 text-white rounded-r-lg hover:bg-blue-700"><i class="ri-send-plane-line"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+        <p>&copy; 2024 TecSpot. Todos los derechos reservados. Hecho con ❤️ para estudiantes del oeste.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts UX (FAQ, Accesibilidad, Scroll suave) -->
+  <script>
+    // FAQ
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const ans = item.querySelector('.faq-answer');
+          const icon = btn.querySelector('.faq-icon');
+          const open = !ans.classList.contains('hidden');
+          document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+          document.querySelectorAll('.faq-icon').forEach(i => i.className = 'ri-add-line faq-icon');
+          if (!open) { ans.classList.remove('hidden'); icon.className = 'ri-subtract-line faq-icon'; }
+        });
+      });
+      // Accesibilidad
+      let fs = 100;
+      const setFS = v => document.body.style.fontSize = v + '%';
+      document.getElementById('increase-font').addEventListener('click', () => { if (fs < 120) { fs+=10; setFS(fs); } });
+      document.getElementById('decrease-font').addEventListener('click', () => { if (fs > 80)  { fs-=10; setFS(fs); } });
+      document.getElementById('normal-font').addEventListener('click', () => { fs=100; setFS(fs); });
+      document.getElementById('high-contrast').addEventListener('click', function() {
+        document.body.classList.toggle('high-contrast');
+        if (document.body.classList.contains('high-contrast')) { document.body.style.filter='contrast(150%)'; this.textContent='Desactivar'; }
+        else { document.body.style.filter='none'; this.textContent='Activar'; }
+      });
+      // Scroll suave
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click',e=>{
+          const tgt=document.querySelector(a.getAttribute('href'));
+          if(tgt){ e.preventDefault(); tgt.scrollIntoView({behavior:'smooth',block:'start'}); }
+        });
+      });
+    });
+  </script>
+
+  <!-- ORDEN IMPORTANTE -->
+  <!-- 1) Dataset de escuelas -->
+  <script src="data.js"></script>
+  <!-- 2) Lógica POO + DOM + CRUD (tu app.js tal cual lo tenés) -->
+  <script src="app.js"></script>
+  <!-- 3) Google Maps (llama a window.initMap) -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCTJvFay43D_NwoyNJOS0sO69oKpYBFU8s&callback=initMap" async defer></script>
+</body>
+</html>
